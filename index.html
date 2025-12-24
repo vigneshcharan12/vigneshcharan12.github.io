@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vignesh Charan // Game Dev & Tech Art Portfolio</title>
+    
+    <!-- UPDATED: Importing Orbitron (UI/Headers) and Space Mono (Code/Tech) -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === CSS STYLES - UPDATED TO VIVID ORANGE/RED ACCENT === */
+        :root {
+            --bg-color: #0c0c16;      /* Deep Midnight Blue */
+            --main-text: #f0f0f5;
+            --accent-color: #FF5733;  /* VIVID ORANGE-RED ACCENT */
+            --sub-text: #a0a0b0;
+            --glass-background: rgba(25, 25, 40, 0.4); 
+            --glass-border: rgba(255, 87, 51, 0.3); /* Orange/Red border glow */
+            --font-code: 'Space Mono', monospace; 
+            --font-ui: 'Orbitron', sans-serif;      
+            --blur-radius: 8px;
+        }
+
+        /* General Body and Typography */
+        body {
+            font-family: var(--font-ui);
+            background-color: var(--bg-color);
+            color: var(--main-text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            transition: background-color 0.5s;
+        }
+
+        /* --- SPLASH SCREEN STYLES --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 2000; 
+            font-family: var(--font-code);
+            transition: opacity 0.5s ease-out;
+        }
+
+        .terminal-output {
+            font-size: clamp(1.5em, 5vw, 2.5em);
+            margin-bottom: 30px;
+            overflow: hidden;
+            white-space: nowrap;
+            display: inline-block;
+            border-right: 0.15em solid var(--accent-color); /* Cursor */
+            animation: typing 2.5s steps(30, end), blink-caret .75s step-end infinite;
+            text-shadow: 0 0 10px rgba(255, 87, 51, 0.8); /* Orange/Red terminal glow */
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent-color); }
+        }
+        
+        #start-button {
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            font-family: var(--font-code);
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.1s;
+        }
+        #start-button:hover {
+            background-color: rgba(255, 87, 51, 0.1);
+            box-shadow: 0 0 15px var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        /* --- MAIN CONTENT STYLES --- */
+
+        /* Container and Structure */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* SwiftUI-Inspired Card Style (Glassmorphism) */
+        .swiftui-card {
+            background-color: var(--glass-background);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(var(--blur-radius)); 
+            -webkit-backdrop-filter: blur(var(--blur-radius));
+            border-radius: 14px; 
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .swiftui-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 87, 51, 0.15), 0 0 10px rgba(255, 87, 51, 0.4);
+        }
+
+        /* Header and Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: rgba(12, 12, 22, 0.8); 
+            backdrop-filter: blur(10px); 
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .logo {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: var(--accent-color);
+            font-family: var(--font-code);
+            text-shadow: 0 0 8px var(--accent-color);
+            transition: transform 0.3s;
+        }
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        nav a {
+            color: var(--sub-text);
+            text-decoration: none;
+            padding: 8px 12px;
+            margin: 0 5px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.3s, border-color 0.3s;
+            font-weight: 700;
+            font-family: var(--font-code); /* Changed nav to code font */
+        }
+        nav a:hover {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            /* Added top margin to account for fixed header */
+            margin-top: -80px; 
+        }
+        .hero h1 {
+            font-size: clamp(2.5em, 7vw, 4.5em); /* Larger H1 */
+            color: var(--main-text);
+            margin-bottom: 5px;
+            font-weight: 900;
+            font-family: var(--font-ui);
+        }
+        /* Highlighted Roles Style */
+        .hero h2 {
+            font-size: clamp(1.1em, 2.5vw, 1.5em); 
+            color: var(--accent-color); 
+            font-weight: 700;
+            margin-bottom: 40px;
+            padding: 10px 0;
+            letter-spacing: 0.2em;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            text-shadow: 0 0 10px rgba(255, 87, 51, 0.5); 
+            font-family: var(--font-code); 
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--sub-text);
+            font-weight: 300;
+            font-family: var(--font-code); /* Changed body text to code font */
+        }
+        .hero p strong {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .action-button {
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-family: var(--font-ui);
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+        }
+        .action-button.primary {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            border: 2px solid var(--accent-color);
+        }
+        .action-button.primary:hover {
+            box-shadow: 0 0 25px var(--accent-color);
+            transform: scale(1.05);
+        }
+        .action-button.secondary {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+        .action-button.secondary:hover {
+            background-color: rgba(255, 87, 51, 0.1);
+            transform: scale(1.05);
+        }
+
+        /* Project Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .project-thumbnail {
+            cursor: pointer;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            position: relative;
+        }
+        .project-thumbnail:hover {
+            transform: translateY(-8px); /* Increased lift */
+            box-shadow: 0 8px 30px rgba(255, 87, 51, 0.4);
+        }
+        .project-thumbnail img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+        .project-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: var(--main-text);
+            padding: 10px;
+            font-family: var(--font-code);
+            font-size: 0.9em;
+        }
+
+
+        /* --- SKILL TAG MATRIX STYLES (NEW STRUCTURE) --- */
+        #skills-matrix {
+            margin-top: 60px;
+        }
+        #skills-matrix h2 {
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            font-family: var(--font-code);
+        }
+        
+        .skill-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category-group {
+            /* Removed glassmorphism border from inner container */
+            padding: 20px; 
+            border: 1px solid var(--glass-border); 
+            border-radius: 10px;
+        }
+
+        .category-title {
+            color: var(--accent-color);
+            font-family: var(--font-ui);
+            font-size: 1.5em; /* Larger title */
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--glass-border); /* Thicker separator */
+            padding-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .skill-tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background-color: rgba(255, 87, 51, 0.15); /* Light orange background */
+            color: var(--main-text);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-size: 0.9em;
+            border: 1px solid var(--accent-color);
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .skill-tag:hover {
+            background-color: rgba(255, 87, 51, 0.3);
+            box-shadow: 0 0 8px var(--accent-color);
+        }
+
+
+        /* CONTACT SECTION */
+        #contact-details {
+            padding: 25px 0; 
+            text-align: center;
+        }
+        #contact-details h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        #contact-details a {
+            color: var(--main-text);
+            text-decoration: none;
+            display: block;
+            margin: 5px 0; 
+            font-size: 1.1em; 
+            transition: color 0.3s;
+            font-family: var(--font-code);
+        }
+        #contact-details a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 5px var(--accent-color);
+        }
+        #contact-details .label {
+            color: var(--sub-text);
+            font-size: 0.9em;
+            display: block;
+            font-family: var(--font-ui);
+        }
+
+
+        /* MODAL OVERLAY (For Project View) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.3s;
+        }
+
+        .modal-content {
+            background-color: var(--bg-color);
+            border: 2px solid var(--accent-color);
+            border-radius: 16px;
+            max-width: 900px;
+            width: 90%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 50px rgba(255, 87, 51, 0.5);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.3s;
+        }
+        
+        .modal-overlay.open .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .modal-body {
+            padding: 20px 30px;
+            overflow-y: auto; 
+        }
+
+        /* NEW STYLE FOR ADDITIONAL DESCRIPTION */
+        #modalAdditionalDescription {
+            font-size: 1.1em;
+            margin-top: 15px;
+            border-top: 1px solid var(--sub-text); 
+            padding-top: 10px;
+            color: var(--accent-color); /* Highlight the additional detail */
+            font-family: var(--font-ui); /* Use the UI font for emphasis */
+            font-weight: 700;
+        }
+
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            font-size: 2em;
+            cursor: pointer;
+            z-index: 1001;
+            transition: transform 0.3s;
+            font-family: sans-serif;
+            text-shadow: 0 0 8px var(--accent-color);
+        }
+        .modal-close:hover {
+            transform: rotate(180deg);
+        }
+
+        .video-container {
+            width: 100%;
+            padding-bottom: 56.25%; 
+            position: relative;
+            background-color: #000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 20px 20px;
+            }
+            nav {
+                margin-top: 10px;
+            }
+            .hero {
+                padding: 60px 20px;
+            }
+            .action-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .skill-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. SPLASH SCREEN: The initial view -->
+    <div id="splash-screen">
+        <div class="terminal-output">
+            INITIATING VIGNESH.CHARAN...
+        </div>
+        <button id="start-button" onclick="startPortfolio()">
+            PRESS START
+        </button>
+    </div>
+
+    <!-- 2. MAIN CONTENT WRAPPER: Initially hidden, shown after splash screen -->
+    <div id="main-content" style="opacity: 0; visibility: hidden; transition: opacity 0.5s;">
+        <header>
+            <div class="logo">VIGNESH CHARAN</div>
+            <nav>
+                <a href="#hero">HOME</a>
+                <a href="#skills-matrix">SKILLS</a>
+                <a href="#projects">WORKS</a>
+                <a href="#contact-details">CONTACT</a>
+            </nav>
+        </header>
+
+        <div class="container">
+            <!-- HERO SECTION -->
+            <section id="hero" class="hero">
+                <h1>VIGNESH CHARAN</h1>
+                <h2>GAME DESIGNER | TECHNICAL ARTIST</h2>
+                <p>
+                    I am a **Game Designer** and **Technical Artist** passionate about crafting immersive, high-fidelity game experiences. I specialize in pipeline optimization, complex shader development, and translating artistic vision into performant, interactive systems. My goal is to build games that blend technical rigor with artistic excellence, ensuring both stunning visuals and solid core mechanics.
+                </p>
+
+                <div class="action-buttons">
+                    <button class="action-button primary" onclick="showWorks()">VIEW WORK LOG</button>
+                    <a href="#contact-details" class="action-button secondary">CONTACT ME</a>
+                </div>
+            </section>
+            
+            <!-- 3. SKILLS SECTION (TAG CLOUD STRUCTURE) -->
+            <section id="skills-matrix">
+                <h2 style="font-family: var(--font-code);">// SKILL_MATRIX::CORE_CAPACITY</h2>
+                <div class="swiftui-card">
+                    <div class="skill-categories" id="skill-container">
+                        <!-- Skills categories will be injected here by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. WORKS SECTION -->
+            <section id="projects">
+                <h2 id="projects-title" style="color: var(--accent-color); margin-bottom: 30px; font-family: var(--font-code);">// PROJECTS: WORK_LOG</h2>
+                
+                <div class="project-grid" id="project-thumbnails">
+                    <!-- Thumbnails will be injected here by JavaScript -->
+                </div>
+                
+                <button class="action-button secondary" onclick="hideWorks()" style="margin-top: 30px;">
+                    <span style="font-family: sans-serif;">&larr;</span> Back to Top
+                </button>
+            </section>
+
+            <!-- CONTACT SECTION -->
+            <section id="contact-details" class="swiftui-card">
+                <h2 style="font-family: var(--font-code);">// CONTACT</h2>
+                <div class="contact-info">
+                     <div class="contact-item">
+                        <span class="label">Email Address</span>
+                        <a href="mailto:vigneshcharan1207@gmail.com">vigneshcharan1207@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="label">LinkedIn Profile</span>
+                        <a href="https://www.linkedin.com/in/vignesh-charan-s-a54452376" target="_blank">Vignesh Charan Profile</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p id="footer-text"> © 2025 Vignesh Charan</p>
+        </footer>
+    </div>
+
+    <!-- PROJECT VIEWER MODAL (Outside main-content for Z-index) -->
+    <div id="projectModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            
+            <div id="modalVideo" class="video-container">
+                <!-- YouTube iframe will be loaded here -->
+            </div>
+            
+            <div class="modal-body">
+                <h3 id="modalTitle" style="color: var(--accent-color); margin-top: 0; font-size: 1.8em;"></h3>
+                <p id="modalRoles" style="color: var(--sub-text); font-size: 1em; font-family: var(--font-code);"></p>
+                <p id="modalDescription" style="font-size: 1.1em;"></p>
+                <!-- NEW ELEMENT ADDED -->
+                <p id="modalAdditionalDescription" style="font-size: 1.1em; margin-top: 15px; border-top: 1px solid var(--sub-text); padding-top: 10px;"></p>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+        
+        // Data structure for projects
+        const projectsData = [
+             {
+                id: 'procedural-level-kit',
+                title: 'GAME NAME: CRUMBS OF SURVIVAL',
+                roles: 'Technical Artist, Tools Developer (C++/C#)',
+                description: 'Crumbs of survival is a quirky action-adventure game where players hunt and capture zombies in a lighthearted, post-apocalyptic world. Armed with guns we have to lure zombies out of hiding, snag them, and then use them as ingredients to create bizarre cookies. These cookies are sold to eager customers, generating coins to upgrade your gear, expand your production, and unlock new maps filled with unique zombie types. Blending action, resource management, and humor, the game turns zombie hunting into a fun and addictive cookie-making business venture',
+                additionalDescription: 'Focus: Developed all core gameplay systems, including the zombie AI pathfinding and the resource management UI.', 
+                thumbnailUrl: 'https://placehold.co/400x225/FF5733/0c0c16?text=CRUMBS+OF+SURVIVAL',
+                youtubeEmbedUrl: 'https://www.youtube.com/embed/j_z_qfUa1K4?autoplay=1&rel=0&modestbranding=1', 
+                externalLink: 'https://roshan-19.itch.io/crumb-of-survival'
+            },
+            {
+                id: 'cipher-arcade-vr',
+                title: 'CIPHER ARCADE VR',
+                roles: 'VR Developer, Lead Game Designer',
+                description: 'An immersive VR experience that blends cyberpunk aesthetics with intense cryptographic puzzles. Players navigate a high-fidelity virtual world, decrypting complex data streams while defending against system intrusions in a fast-paced arcade environment.',
+                additionalDescription: 'Focus: Engineered custom VR interaction systems and optimized 3D spatial UI for seamless player navigation.',
+                thumbnailUrl: 'https://placehold.co/400x225/0c0c16/FF5733?text=CIPHER+ARCADE+VR',
+                youtubeEmbedUrl: 'https://www.youtube.com/embed/P3bfKh56Eew?autoplay=1&rel=0&modestbranding=1', 
+                externalLink: 'https://www.youtube.com/watch?v=P3bfKh56Eew' // Updated to YouTube link
+            },
+        ];
+
+        // Data structure for skills using simple array for tags
+        const skillsData = [
+            {
+                category: "Technical Art & Pipeline",
+                skills: [
+                    "Shader Authoring (HLSL/Node)",
+                    "VFX & Particle Systems",
+                    "Asset Optimization",
+                    "Real-Time Rendering"
+                ]
+            },
+            {
+                category: "Game Design & Development",
+                skills: [
+                    "Unity & Unreal Engine",
+                    "C# & Blueprints Scripting",
+                    "System & Core Loop Design",
+                    "Prototyping & Iteration",
+                    "Level Design & World Building",
+                    "Version Control (Git)"
+                ]
+            },
+            {
+                category: "Digital Art & Modeling",
+                skills: [
+                    "3D Modeling (Blender/Maya)",
+                    "2D UI & Concepting (Photoshop)",
+                    "PBR Texturing (Substance Painter)",
+                    "Animation & Rigging"
+                ]
+            }
+        ];
+
+        function startPortfolio() {
+            const splash = document.getElementById('splash-screen');
+            const main = document.getElementById('main-content');
+            
+            main.style.visibility = 'visible';
+            main.style.opacity = '1';
+            splash.style.opacity = '0';
+
+            setTimeout(() => {
+                splash.style.display = 'none';
+            }, 500);
+        }
+        
+        function renderSkills() {
+            const container = document.getElementById('skill-container');
+            container.innerHTML = skillsData.map(categoryGroup => `
+                <div class="skill-category-group swiftui-card">
+                    <div class="category-title">${categoryGroup.category}</div>
+                    <div class="skill-tags-container">
+                        ${categoryGroup.skills.map(s => `
+                            <span class="skill-tag">${s}</span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderThumbnails() {
+            const container = document.getElementById('project-thumbnails');
+            container.innerHTML = projectsData.map(p => `
+                <div class="swiftui-card project-thumbnail" onclick="showProject('${p.id}')">
+                    <img src="${p.thumbnailUrl}" alt="${p.title} Thumbnail" onerror="this.onerror=null;this.src='https://placehold.co/400x225/333/fff?text=NO+IMAGE+FOUND';">
+                    <div class="project-caption">
+                        ${p.title} / ${p.roles.split(',')[0].trim()}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showWorks() {
+            const worksSection = document.getElementById('projects');
+            worksSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideWorks() {
+            const heroSection = document.getElementById('hero');
+            heroSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showProject(projectId) {
+            const project = projectsData.find(p => p.id === projectId);
+            if (!project) return;
+
+            // Check if project should open an external link directly
+            if (project.externalLink) {
+                window.open(project.externalLink, '_blank');
+                return;
+            }
+
+            const modalOverlay = document.getElementById('projectModal');
+
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalRoles').textContent = "Roles: " + project.roles;
+            document.getElementById('modalDescription').textContent = project.description;
+            document.getElementById('modalAdditionalDescription').textContent = project.additionalDescription;
+
+            const videoHtml = `
+                <iframe 
+                    src="${project.youtubeEmbedUrl}" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            `;
+            document.getElementById('modalVideo').innerHTML = videoHtml;
+
+            modalOverlay.style.display = 'flex';
+            setTimeout(() => {
+                modalOverlay.classList.add('open');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modalOverlay = document.getElementById('projectModal');
+            modalOverlay.classList.remove('open');
+            setTimeout(() => {
+                document.getElementById('modalVideo').innerHTML = '';
+                modalOverlay.style.display = 'none';
+                document.body.style.overflow = '';
+            }, 400);
+        }
+
+        window.onload = () => {
+            renderThumbnails();
+            renderSkills();
+            const footerElement = document.getElementById('footer-text');
+            if (footerElement) {
+                const currentYear = new Date().getFullYear();
+                footerElement.textContent = `© ${currentYear} Vignesh Charan`;
+            }
+        };
+        
+    </script>
+
+</body>
+</html>
